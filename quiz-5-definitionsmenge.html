@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz 5 Definitionsmenge und Intervall</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:ital,wght@0,500;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141413;--blue:#0B5CA0;--grey:#595959}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Figtree','Helvetica Neue',sans-serif;color:var(--ink);background:#fff;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:22px 16px 56px}
+.tag{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800;letter-spacing:.12em}
+.meta{font-size:14px;font-weight:700;margin-left:8px}
+h1{font-family:'Bricolage Grotesque','Figtree',sans-serif;font-weight:800;font-size:clamp(26px,6vw,36px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 4px}
+.sub{font-weight:700;font-size:16px;color:var(--blue);margin-bottom:14px}
+.box{border:2px solid var(--ink);border-radius:16px;padding:12px 16px;margin:12px 0;background:#fff}
+.box h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 4px;font-weight:800}
+.box p,.box li{font-size:15px;font-weight:600;margin:3px 0}
+.box ul{margin:3px 0;padding-left:20px}
+sub,sup{font-size:.72em;line-height:0}
+button{font-family:inherit;cursor:pointer}
+.btn{background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:999px;padding:9px 20px;font-size:15px;font-weight:800}
+.btn.sec{background:#fff;color:var(--ink)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #0B6EBB;outline-offset:2px}
+.prog{height:8px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;margin:8px 0 12px}
+.prog>div{height:100%;background:#FFC42B;width:0;transition:width .3s}
+.qn{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.qt{font-size:18px;font-weight:700;margin:6px 0 10px}
+.gr{border:2px solid var(--ink);border-radius:12px;background:#fff;padding:6px;margin:0 0 10px}
+.gr svg{display:block;width:100%;height:auto}
+.gr.clk svg{cursor:crosshair}
+.gr .cap{font-size:13px;font-weight:600;color:var(--grey);margin:2px 4px 0}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:9px 12px;font-size:16px;font-weight:600;display:flex;gap:10px;align-items:flex-start;color:var(--ink)}
+.opt .k{flex-shrink:0;width:24px;height:24px;border:2px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.opt.sel{background:#FFF1C7}
+.opt.ok{background:#D9F0E1;border-color:#1E6B3A}
+.opt.bad{background:#FFDDD2;border-color:#A8321A}
+.numrow,.selrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input[type=text]{font-family:inherit;font-size:18px;font-weight:700;border:2px solid var(--ink);border-radius:10px;padding:7px 12px;width:150px}
+select{font-family:inherit;font-size:16px;font-weight:700;border:2px solid var(--ink);border-radius:10px;padding:6px 10px;background:#fff}
+.hint{font-size:14px;font-weight:600;color:var(--grey);margin:2px 0 8px}
+.fb{margin-top:12px;border:2px solid var(--ink);border-radius:12px;padding:10px 14px;font-size:15px;font-weight:600}
+.fb.ok{background:#D9F0E1}.fb.bad{background:#FFDDD2}
+.fb b.h{font-family:'Bricolage Grotesque','Figtree',sans-serif;font-size:17px}
+.fb .lw{display:block;margin-top:6px;padding-top:6px;border-top:1.5px dashed var(--ink)}
+.acts{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+table{border-collapse:collapse;width:100%;font-size:14px;font-weight:600}
+td,th{border:1.5px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#FFF1C7}
+.sc{font-family:'Bricolage Grotesque','Figtree',sans-serif;font-weight:800;font-size:42px;margin:2px 0}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div><span class="tag">QUIZ</span><span class="meta">Mathematik · M BOS 12 · ohne Abgabe</span></div>
+<h1 id="h1">Quiz 5: Definitionsmenge und Intervall</h1>
+<div class="sub">Intervall am Graphen markieren · Randpunkte erkennen</div>
+
+<section id="intro">
+<div class="box"><h2>Merke</h2><ul>
+<li>Die <b>Definitionsmenge</b> *D*<sub>f</sub> ist die Menge aller erlaubten x-Werte. Oft ist sie ein <b>Intervall [<i>a</i>; <i>b</i>]</b>.</li>
+<li>Bei einem <b>abgeschlossenen</b> Intervall gehören die Grenzen dazu: Dort entstehen die <b>Randpunkte</b> (im Bild schwarz).</li>
+<li>Alles außerhalb des Intervalls gehört nicht zum Graphen.</li></ul></div>
+<div class="box"><h2>So geht das Klick-Quiz</h2><p>Sie sehen den Graphen für alle x. Unter der Frage steht das Intervall. Klicken Sie auf die <b>linke</b> und die <b>rechte</b> Grenze. Nach dem Prüfen wird der Teil außerhalb grau.</p></div>
+<div class="acts"><button class="btn" id="startBtn">Quiz starten</button></div>
+</section>
+
+<section id="quiz" class="hide" aria-live="polite">
+<div class="prog" aria-hidden="true"><div id="bar"></div></div>
+<div class="box">
+<div class="qn" id="qn"></div>
+<div id="gr"></div>
+<div class="qt" id="qt"></div>
+<div id="ans"></div>
+<div id="fb" class="fb hide" role="status"></div>
+<div class="acts">
+<button class="btn" id="checkBtn">Prüfen</button>
+<button class="btn sec hide" id="nextBtn">Weiter</button>
+</div>
+</div>
+</section>
+
+<section id="res" class="hide">
+<div class="box"><h2>Ergebnis</h2><div class="sc" id="sc"></div><p id="scMsg"></p></div>
+<div class="box"><h2>Ihre Antworten</h2><table id="tab"></table></div>
+<div class="box"><h2>Tipp</h2><p>Notieren Sie auf Ihrem Notizblatt: <b>Das sitzt</b> und <b>Das übe ich noch</b>. Bei Fragen: Teams-Chat → Frau Gunzelmann.</p></div>
+<div class="acts"><button class="btn" id="retryBtn">Fehler nochmal üben</button><button class="btn sec" id="restartBtn">Quiz neu starten</button></div>
+</section>
+</main>
+
+<script>
+const ORDERED = true;
+const k3 = x => -x*x*x*x/4 - x*x*x/3 + 2*x*x;
+const QUESTIONS = [
+{g:{f:x=>0.5*x*x-2,x:[-3,5],y:[-3,7],name:"G_{f}",alt:"Parabel G_f"},type:"interval",dom:[-2,4],t:"Der Graph von *f* ist hier für alle reellen Zahlen gezeichnet. Die Funktion ist aber nur auf <b>*D*_{f} = [−2; 4]</b> definiert. Markieren Sie die beiden Intervallgrenzen auf der x-Achse.",e:"Die Definitionsmenge *D*_{f} = [−2; 4] sagt: Es dürfen nur x-Werte von −2 bis 4 eingesetzt werden. Die <b>linke Grenze ist a = −2</b>, die <b>rechte Grenze ist b = 4</b>. Alles links von −2 und rechts von 4 gehört nicht zum Graphen (im Bild grau). Die eckigen Klammern bedeuten: Die Grenzen gehören dazu, dort liegen die gefüllten <b>Randpunkte</b>."},
+{g:{f:x=>0.5*x*x-2,x:[-3,5],y:[-3,7],dom:[-2,4],name:"G_{f}",alt:"Parabel G_f auf dem Intervall von minus 2 bis 4",pts:[[-2,0,"A",-20,-8],[0,-2,"B",9,16],[4,6,"C",-22,-9]],cap:"*D*_{f} = [−2; 4]. Die schwarzen Punkte sind die Randpunkte."},t:"Wie viele <b>Randpunkte</b> hat G_{f}?",type:"num",a:2,e:"Bei einem abgeschlossenen Intervall [*a*; *b*] gibt es genau <b>zwei</b> Randpunkte: einen bei *x* = *a* = −2, das ist A(−2 | 0), und einen bei *x* = *b* = 4, das ist C(4 | 6)."},
+{g:{f:x=>0.5*x*x-2,x:[-3,5],y:[-3,7],dom:[-2,4],name:"G_{f}",alt:"Parabel G_f auf dem Intervall von minus 2 bis 4",pts:[[-2,0,"A",-20,-8],[0,-2,"B",9,16],[4,6,"C",-22,-9]],cap:"*D*_{f} = [−2; 4]"},t:"Welcher Punkt ist das <b>globale Maximum</b> von G_{f}?",type:"mc",o:["A","B","C","Es gibt kein globales Maximum."],a:2,e:"<b>Schritt 1:</b> Kandidaten sind der Tiefpunkt B und die beiden Randpunkte A und C.<br><b>Schritt 2:</b> y-Werte berechnen: *f*(−2) = 0,5 · 4 − 2 = 0, *f*(0) = −2, *f*(4) = 0,5 · 16 − 2 = 6.<br><b>Schritt 3:</b> Größter y-Wert: 6 bei C(4 | 6).<br><b>Ergebnis:</b> Das globale Maximum liegt am rechten <b>Rand</b>."},
+{g:{f:x=>x*x*x/4-3*x,x:[-4,4],y:[-6,6],name:"G_{f}",alt:"Graph G_f einer kubischen Funktion"},type:"interval",dom:[-3,3],t:"Der Graph von *f* ist für alle reellen Zahlen gezeichnet. Die Funktion ist nur auf <b>*D*_{f} = [−3; 3]</b> definiert. Markieren Sie die beiden Intervallgrenzen.",e:"*D*_{f} = [−3; 3] heißt: <b>a = −3</b> und <b>b = 3</b>. Nur der Teil des Graphen zwischen *x* = −3 und *x* = 3 gehört zur Funktion. Der Rest (grau) ist nicht definiert."},
+{g:{f:x=>x*x*x/4-3*x,x:[-4,4],y:[-6,6],dom:[-3,3],name:"G_{f}",alt:"Graph G_f auf dem Intervall von minus 3 bis 3",pts:[[-3,2.25,"A",-22,-8],[-2,4,"B",-20,-8],[2,-4,"C",9,16],[3,-2.25,"D",-22,16]],cap:"*D*_{f} = [−3; 3]"},t:"Welche <b>Wertemenge</b> hat G_{f} auf *D*_{f} = [−3; 3]?",type:"mc",o:["*W*_{f} = [−3; 3]","*W*_{f} = [−4; 4]","*W*_{f} = ℝ","*W*_{f} = [−2,25; 2,25]"],a:1,e:"<b>Schritt 1:</b> Extrempunkte im Inneren: B(−2 | 4) und C(2 | −4).<br><b>Schritt 2:</b> Randpunkte: *f*(−3) = −27/4 + 9 = 2,25 und *f*(3) = 27/4 − 9 = −2,25.<br><b>Schritt 3:</b> Alle y-Werte liegen zwischen −4 (C) und 4 (B).<br><b>Ergebnis:</b> *W*_{f} = [−4; 4]. Die Randpunkte A und D sind nur lokale Randextrema, keine globalen."},
+{g:{f:x=>x*x*x/8+x/2,x:[-3,3],y:[-3,3],name:"G_{f}",alt:"Graph G_f einer steigenden Funktion"},type:"interval",dom:[-2,2],t:"Der Graph von *f* ist für alle reellen Zahlen gezeichnet. Die Funktion ist nur auf <b>*D*_{f} = [−2; 2]</b> definiert. Markieren Sie die beiden Intervallgrenzen.",e:"*D*_{f} = [−2; 2] heißt: <b>a = −2</b> und <b>b = 2</b>. Das Intervall ist symmetrisch um 0. Nur der Teil zwischen *x* = −2 und *x* = 2 gehört zum Graphen."},
+{g:{f:x=>x*x*x/8+x/2,x:[-3,3],y:[-3,3],dom:[-2,2],name:"G_{f}",alt:"Graph G_f auf dem Intervall von minus 2 bis 2",pts:[[-2,-2,"A",9,-8],[2,2,"B",-20,-9]],cap:"*D*_{f} = [−2; 2]. Der Graph steigt überall."},t:"G_{f} steigt auf *D*_{f} überall. Welche Aussage stimmt?",type:"mc",o:["Beide globalen Extrema liegen am Rand: Minimum in A, Maximum in B.","Es gibt keine globalen Extrema.","Das globale Maximum liegt im Inneren des Intervalls.","Beide globalen Extrema liegen in B."],a:0,e:"<b>Schritt 1:</b> G_{f} hat im Inneren keinen Hoch- und keinen Tiefpunkt, denn der Graph steigt überall.<br><b>Schritt 2:</b> Der kleinste y-Wert muss dann am linken Rand liegen, *f*(−2) = −2, der größte am rechten Rand, *f*(2) = 2.<br><b>Ergebnis:</b> Minimum in A(−2 | −2), Maximum in B(2 | 2), also *W*_{f} = [−2; 2]."}
+];
+
+/* Formelschreibweise: G_{f} -> Index, x^{2} -> Exponent, *f* -> kursiv */
+function fmt(s){return String(s).replace(/_\{([^}]*)\}/g,'<sub>$1</sub>').replace(/\^\{([^}]*)\}/g,'<sup>$1</sup>').replace(/\*([^*]+)\*/g,'<i>$1</i>');}
+function svgfmt(s){return String(s).replace(/_\{([^}]*)\}/g,'<tspan dy="3" font-size="10">$1</tspan><tspan dy="-3">​</tspan>').replace(/\*([^*]+)\*/g,'<tspan font-style="italic">$1</tspan>');}
+function mn(v){return String(Math.round(v*100)/100).replace('.',',').replace('-','−');}
+
+function graph(g,o){
+  o=o||{};
+  const W=560,H=g.h||300,m={l:38,r:20,t:16,b:28};
+  const x0=g.x[0],x1=g.x[1],y0=g.y[0],y1=g.y[1];
+  const sx=x=>m.l+(x-x0)/(x1-x0)*(W-m.l-m.r);
+  const sy=y=>H-m.b-(y-y0)/(y1-y0)*(H-m.t-m.b);
+  g._geo={W:W,H:H,m:m,x0:x0,x1:x1};
+  const stx=g.sx||1,sty=g.sy||1;
+  let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+(g.alt||'Funktionsgraph')+'">';
+  s+='<defs><clipPath id="cp"><rect x="'+m.l+'" y="'+m.t+'" width="'+(W-m.l-m.r)+'" height="'+(H-m.t-m.b)+'"/></clipPath></defs>';
+  for(let x=Math.ceil(x0/stx)*stx;x<=x1+1e-9;x+=stx){const X=sx(x);s+='<line x1="'+X+'" y1="'+m.t+'" x2="'+X+'" y2="'+(H-m.b)+'" stroke="#DADADA" stroke-width="1"/><text x="'+X+'" y="'+(H-10)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#595959">'+mn(x)+'</text>';}
+  for(let y=Math.ceil(y0/sty)*sty;y<=y1+1e-9;y+=sty){const Y=sy(y);s+='<line x1="'+m.l+'" y1="'+Y+'" x2="'+(W-m.r)+'" y2="'+Y+'" stroke="#DADADA" stroke-width="1"/><text x="'+(m.l-6)+'" y="'+(Y+4)+'" text-anchor="end" font-size="11" font-weight="700" fill="#595959">'+mn(y)+'</text>';}
+  if(y0<=0&&y1>=0){s+='<line x1="'+m.l+'" y1="'+sy(0)+'" x2="'+(W-m.r)+'" y2="'+sy(0)+'" stroke="#141413" stroke-width="1.8"/><text x="'+(W-m.r-4)+'" y="'+(sy(0)-6)+'" text-anchor="end" font-size="13" font-style="italic" font-weight="700">x</text>';}
+  if(x0<=0&&x1>=0){s+='<line x1="'+sx(0)+'" y1="'+m.t+'" x2="'+sx(0)+'" y2="'+(H-m.b)+'" stroke="#141413" stroke-width="1.8"/><text x="'+(sx(0)+7)+'" y="'+(m.t+12)+'" font-size="13" font-style="italic" font-weight="700">y</text>';}
+  function path(a,b){let p='';const N=500;for(let i=0;i<=N;i++){const x=a+(b-a)*i/N;p+=(i?'L':'M')+sx(x).toFixed(1)+' '+sy(g.f(x)).toFixed(1);}return p;}
+  const d0=g.dom?g.dom[0]:x0,d1=g.dom?g.dom[1]:x1;
+  if(g.dom&&o.grey)s+='<path d="'+path(x0,x1)+'" fill="none" stroke="#BDBDBD" stroke-width="3" stroke-linecap="round" clip-path="url(#cp)"/>';
+  s+='<path d="'+path(d0,d1)+'" fill="none" stroke="#0B5CA0" stroke-width="3" stroke-linecap="round" clip-path="url(#cp)"/>';
+  if(g.dom){[d0,d1].forEach(x=>{s+='<circle cx="'+sx(x)+'" cy="'+sy(g.f(x))+'" r="5.5" fill="#141413"/>';});}
+  (o.marks||[]).forEach(x=>{s+='<line x1="'+sx(x)+'" y1="'+m.t+'" x2="'+sx(x)+'" y2="'+(H-m.b)+'" stroke="#A8321A" stroke-width="2.5" stroke-dasharray="6 4"/><text x="'+sx(x)+'" y="'+(m.t+11)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#A8321A" stroke="#fff" stroke-width="3" paint-order="stroke">'+mn(x)+'</text>';});
+  (g.pts||[]).forEach(p=>{const X=sx(p[0]),Y=sy(p[1]),dx=p[3]===undefined?9:p[3],dy=p[4]===undefined?-9:p[4];s+='<circle cx="'+X+'" cy="'+Y+'" r="5" fill="#FFC42B" stroke="#141413" stroke-width="2"/><text x="'+(X+dx)+'" y="'+(Y+dy)+'" font-size="15" font-weight="800" fill="#141413" stroke="#fff" stroke-width="3" paint-order="stroke">'+p[2]+'</text>';});
+  s+='<text x="'+(W-m.r-4)+'" y="'+(m.t+14)+'" text-anchor="end" font-size="15" font-weight="800" fill="#0B5CA0" stroke="#fff" stroke-width="3" paint-order="stroke">'+svgfmt(g.name||'')+'</text>';
+  s+='</svg>';
+  return '<div class="gr'+(o.click?' clk':'')+'" id="grbox">'+s+(g.cap?'<div class="cap">'+fmt(g.cap)+'</div>':'')+'</div>';
+}
+
+const $=id=>document.getElementById(id);
+let order=[],idx=0,cur=null,results=[],checked=false,sel=null,pick=[];
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function show(id,on){$(id).classList.toggle('hide',!on);}
+
+function begin(list){
+  order=list;idx=0;results=[];
+  show('intro',false);show('res',false);show('quiz',true);
+  render();
+}
+function drawInterval(q,extra){
+  const marks=pick.slice().sort((a,b)=>a-b);
+  $('gr').innerHTML=graph(q.g,Object.assign({marks:marks,click:!checked},extra||{}));
+}
+function render(){
+  const q=order[idx];checked=false;sel=null;pick=[];
+  $('qn').textContent='Frage '+(idx+1)+' von '+order.length;
+  $('bar').style.width=(idx/order.length*100)+'%';
+  $('qt').innerHTML=fmt(q.t);
+  const fb=$('fb');fb.className='fb hide';fb.innerHTML='';
+  $('checkBtn').disabled=true;show('checkBtn',true);show('nextBtn',false);
+  const a=$('ans');a.innerHTML='';a.className='';
+  if(q.type==='interval'){
+    drawInterval(q);
+    const xs=[];for(let x=Math.ceil(q.g.x[0]);x<=Math.floor(q.g.x[1]);x++)xs.push(x);
+    const opts='<option value="">–</option>'+xs.map(x=>'<option value="'+x+'">'+mn(x)+'</option>').join('');
+    a.innerHTML='<div class="hint">Klicken Sie im Graphen nacheinander auf die <b>linke</b> und die <b>rechte</b> Grenze (die Grenzen springen auf ganze Zahlen). Alternativ: Auswahl unten. Ein dritter Klick beginnt von vorn.</div><div class="selrow"><label for="sl">linke Grenze a =</label><select id="sl">'+opts+'</select><label for="sr">rechte Grenze b =</label><select id="sr">'+opts+'</select></div>';
+    const upd=()=>{const ok=pick.length===2&&pick[0]!==pick[1];$('checkBtn').disabled=!ok;drawInterval(q);const s=pick.slice().sort((x,y)=>x-y);$('sl').value=s[0]===undefined?'':s[0];$('sr').value=s.length<2?'':s[1];};
+    $('sl').addEventListener('change',e=>{const v=e.target.value;const r=pick.length===2?Math.max(pick[0],pick[1]):(pick[1]===undefined?undefined:pick[1]);pick=[];if(v!=='')pick.push(+v);const rv=$('sr').value;if(rv!=='')pick.push(+rv);upd();});
+    $('sr').addEventListener('change',e=>{const v=e.target.value;const lv=$('sl').value;pick=[];if(lv!=='')pick.push(+lv);if(v!=='')pick.push(+v);upd();});
+    q._upd=upd;
+  } else {
+    $('gr').innerHTML=q.g?graph(q.g):'';
+    if(q.type==='num'){
+      a.innerHTML='<div class="numrow"><label for="num" class="qn">Ihre Antwort</label><input id="num" type="text" inputmode="decimal" autocomplete="off">'+(q.unit?'<span style="font-weight:700">'+q.unit+'</span>':'')+'</div>';
+      const inp=$('num');inp.addEventListener('input',()=>{$('checkBtn').disabled=inp.value.trim()===''});
+      inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('checkBtn').disabled&&!checked)check();});
+      inp.focus();
+    } else {
+      cur=shuffle(q.o.map((t,i)=>({t:t,ok:i===q.a})));
+      a.className='opts';
+      cur.forEach((o,i)=>{
+        const b=document.createElement('button');b.type='button';b.className='opt';
+        b.innerHTML='<span class="k">'+'ABCDEF'[i]+'</span><span>'+fmt(o.t)+'</span>';
+        b.addEventListener('click',()=>{if(checked)return;sel=i;[...a.children].forEach((c,j)=>c.classList.toggle('sel',j===i));$('checkBtn').disabled=false;});
+        a.appendChild(b);
+      });
+    }
+  }
+}
+document.addEventListener('click',e=>{
+  const q=order[idx];
+  if(!q||q.type!=='interval'||checked)return;
+  const svg=e.target.closest&&e.target.closest('#grbox svg');
+  if(!svg)return;
+  const gm=q.g._geo,r=svg.getBoundingClientRect();
+  const px=(e.clientX-r.left)/r.width*gm.W;
+  let x=Math.round(gm.x0+(px-gm.m.l)/(gm.W-gm.m.l-gm.m.r)*(gm.x1-gm.x0));
+  x=Math.max(Math.ceil(gm.x0),Math.min(Math.floor(gm.x1),x));
+  if(pick.length>=2)pick=[x];else pick.push(x);
+  q._upd();
+});
+function parse(v){return parseFloat(v.replace(/\s/g,'').replace('−','-').replace(',','.'));}
+function check(){
+  const q=order[idx];let ok=false,given='',right='';
+  if(q.type==='interval'){
+    const s=pick.slice().sort((x,y)=>x-y);
+    given='['+mn(s[0])+'; '+mn(s[1])+']';
+    ok=s[0]===q.dom[0]&&s[1]===q.dom[1];
+    right='['+mn(q.dom[0])+'; '+mn(q.dom[1])+']';
+    checked=true;
+    $('gr').innerHTML=graph(Object.assign({},q.g,{dom:q.dom}),{grey:true});
+    $('sl').disabled=true;$('sr').disabled=true;
+  } else if(q.type==='num'){
+    const v=parse($('num').value);given=$('num').value;
+    ok=!isNaN(v)&&Math.abs(v-q.a)<=(q.tol||0.01);
+    $('num').disabled=true;
+    right=mn(q.a)+(q.unit?' '+q.unit:'');
+  } else {
+    given=cur[sel].t;ok=cur[sel].ok;right=q.o[q.a];
+    [...$('ans').children].forEach((c,j)=>{c.classList.remove('sel');if(cur[j].ok)c.classList.add('ok');else if(j===sel)c.classList.add('bad');});
+  }
+  checked=true;
+  results.push({q:q,ok:ok,given:given});
+  const fb=$('fb');fb.className='fb '+(ok?'ok':'bad');
+  fb.innerHTML='<b class="h">'+(ok?'Richtig!':'Nicht ganz.')+'</b> '+(ok?'':'Richtig ist: <b>'+fmt(right)+'</b>.')+'<span class="lw"><b>Lösungsweg:</b> '+fmt(q.e)+'</span>';
+  show('checkBtn',false);
+  $('nextBtn').textContent=idx===order.length-1?'Ergebnis anzeigen':'Weiter';
+  show('nextBtn',true);$('nextBtn').focus();
+}
+function next(){if(idx<order.length-1){idx++;render();}else finish();}
+function finish(){
+  show('quiz',false);show('res',true);
+  const n=results.filter(r=>r.ok).length;
+  $('sc').textContent=n+' von '+results.length;
+  $('scMsg').textContent=n===results.length?'Sehr gut, alles richtig!':(n>=results.length*0.7?'Gut. Schauen Sie sich die Fehler noch einmal an.':'Schauen Sie sich Video und Notizblatt noch einmal an, dann „Fehler nochmal üben“.');
+  $('tab').innerHTML='<tr><th>Frage</th><th>Ihre Antwort</th><th></th></tr>'+results.map(r=>'<tr><td>'+fmt(r.q.t).replace(/<br>/g,' ')+'</td><td>'+fmt(r.given)+'</td><td>'+(r.ok?'✓':'✗')+'</td></tr>').join('');
+  $('retryBtn').disabled=n===results.length;
+  window.scrollTo(0,0);
+}
+$('startBtn').addEventListener('click',()=>begin(ORDERED?QUESTIONS.slice():shuffle(QUESTIONS)));
+$('checkBtn').addEventListener('click',check);
+$('nextBtn').addEventListener('click',next);
+$('restartBtn').addEventListener('click',()=>begin(ORDERED?QUESTIONS.slice():shuffle(QUESTIONS)));
+$('retryBtn').addEventListener('click',()=>begin(results.filter(r=>!r.ok).map(r=>r.q)));
+</script>
+</body>
+</html>
