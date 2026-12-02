@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz 7 Zufallsgröße</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:ital,wght@0,500;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141413;--blue:#0B5CA0;--grey:#595959}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Figtree','Helvetica Neue',sans-serif;color:var(--ink);background:#fff;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:22px 16px 56px}
+.tag{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800;letter-spacing:.12em}
+.meta{font-size:14px;font-weight:700;margin-left:8px}
+h1{font-family:'Bricolage Grotesque','Figtree',sans-serif;font-weight:800;font-size:clamp(26px,6vw,36px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 4px}
+.sub{font-weight:700;font-size:16px;color:var(--blue);margin-bottom:14px}
+.box{border:2px solid var(--ink);border-radius:16px;padding:12px 16px;margin:12px 0;background:#fff}
+.box h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 4px;font-weight:800}
+.box p,.box li{font-size:15px;font-weight:600;margin:3px 0}
+.box ul{margin:3px 0;padding-left:20px}
+sub,sup{font-size:.72em;line-height:0}
+button{font-family:inherit;cursor:pointer}
+.btn{background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:999px;padding:9px 20px;font-size:15px;font-weight:800}
+.btn.sec{background:#fff;color:var(--ink)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #0B6EBB;outline-offset:2px}
+.prog{height:8px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;margin:8px 0 12px}
+.prog>div{height:100%;background:#FFC42B;width:0;transition:width .3s}
+.qn{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.qt{font-size:18px;font-weight:700;margin:6px 0 10px}
+.gr{border:2px solid var(--ink);border-radius:12px;background:#fff;padding:6px;margin:0 0 10px}
+.gr svg{display:block;width:100%;height:auto}
+.gr.clk svg{cursor:crosshair}
+.gr .cap{font-size:13px;font-weight:600;color:var(--grey);margin:2px 4px 0}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:9px 12px;font-size:16px;font-weight:600;display:flex;gap:10px;align-items:flex-start;color:var(--ink)}
+.opt .k{flex-shrink:0;width:24px;height:24px;border:2px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.opt.sel{background:#FFF1C7}
+.opt.ok{background:#D9F0E1;border-color:#1E6B3A}
+.opt.bad{background:#FFDDD2;border-color:#A8321A}
+.numrow,.selrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input[type=text]{font-family:inherit;font-size:18px;font-weight:700;border:2px solid var(--ink);border-radius:10px;padding:7px 12px;width:150px}
+select{font-family:inherit;font-size:16px;font-weight:700;border:2px solid var(--ink);border-radius:10px;padding:6px 10px;background:#fff}
+.hint{font-size:14px;font-weight:600;color:var(--grey);margin:2px 0 8px}
+.fb{margin-top:12px;border:2px solid var(--ink);border-radius:12px;padding:10px 14px;font-size:15px;font-weight:600}
+.fb.ok{background:#D9F0E1}.fb.bad{background:#FFDDD2}
+.fb b.h{font-family:'Bricolage Grotesque','Figtree',sans-serif;font-size:17px}
+.fb .lw{display:block;margin-top:6px;padding-top:6px;border-top:1.5px dashed var(--ink)}
+.acts{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+table{border-collapse:collapse;width:100%;font-size:14px;font-weight:600}
+td,th{border:1.5px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#FFF1C7}
+.sc{font-family:'Bricolage Grotesque','Figtree',sans-serif;font-weight:800;font-size:42px;margin:2px 0}
+.hide{display:none}
+.ctx{border:2px dashed var(--ink);border-radius:12px;background:#F7F7F2;padding:8px 12px;margin:0 0 10px;font-size:14px;font-weight:600}
+.ctx b.l{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+table.vt{width:auto;margin:6px 0}table.vt td,table.vt th{text-align:center;padding:5px 12px}
+
+</style>
+</head>
+<body>
+<main class="wrap">
+<div><span class="tag">QUIZ</span><span class="meta">Mathematik · M BOS 12 · ohne Abgabe</span></div>
+<h1 id="h1">Quiz 7: Zufallsgröße</h1>
+<div class="sub">Ergebnis → Zahl · Wertemenge · Ereignis „X = x“</div>
+<section id="intro">
+<div class="box"><h2>Merke</h2><ul>
+<li>Eine <b>Zufallsgröße</b> <i>X</i> ordnet jedem <b>Ergebnis</b> ω eine <b>reelle Zahl</b> <i>X</i>(ω) zu, zum Beispiel einen Gewinn.</li>
+<li>Die <b>Zufallswerte</b> <i>x</i> bilden die Wertemenge <i>W</i><sub>X</sub>. Mehrere Ergebnisse können denselben Wert haben.</li>
+<li>„<i>X</i> = <i>x</i>“ ist ein <b>Ereignis</b>: Es besteht aus allen Ergebnissen mit diesem Wert.</li></ul></div>
+<div class="acts"><button class="btn" id="startBtn">Quiz starten</button></div>
+</section>
+<section id="quiz" class="hide" aria-live="polite">
+<div class="prog" aria-hidden="true"><div id="bar"></div></div>
+<div class="box">
+<div class="qn" id="qn"></div>
+<div id="ctx"></div>
+<div id="gr"></div>
+<div class="qt" id="qt"></div>
+<div id="ans"></div>
+<div id="fb" class="fb hide" role="status"></div>
+<div class="acts">
+<button class="btn" id="checkBtn">Prüfen</button>
+<button class="btn sec hide" id="nextBtn">Weiter</button>
+</div>
+</div>
+</section>
+<section id="res" class="hide">
+<div class="box"><h2>Ergebnis</h2><div class="sc" id="sc"></div><p id="scMsg"></p></div>
+<div class="box"><h2>Ihre Antworten</h2><table id="tab"></table></div>
+<div class="box"><h2>Tipp</h2><p>Notieren Sie auf Ihrem Notizblatt: <b>Das sitzt</b> und <b>Das übe ich noch</b>. Bei Fragen: Teams-Chat → Frau Gunzelmann.</p></div>
+<div class="acts"><button class="btn" id="retryBtn">Fehler nochmal üben</button><button class="btn sec" id="restartBtn">Quiz neu starten</button></div>
+</section>
+</main>
+<script>
+const ORDERED = true;
+const MIA = "<b class='l'>Spiel</b><br>Mia wirft dreimal nacheinander eine Münze (W = Wappen, Z = Zahl). Fällt dreimal dasselbe (WWW oder ZZZ), erhält sie 4 €. Fällt WWZ oder ZZW, zahlt sie 2 €. In allen anderen Fällen zahlt sie 1 €. Die Zufallsgröße <i>X</i> gibt Mias <b>Gewinn in €</b> an (Verlust = negativer Wert).";
+const QUESTIONS = [
+{t:"Eine <b>Zufallsgröße</b> <i>X</i> ist eine Zuordnung. Was wird wem zugeordnet?",type:"mc",
+ o:["Jedem Ergebnis ω wird eine reelle Zahl <i>X</i>(ω) zugeordnet.","Jeder reellen Zahl wird eine Wahrscheinlichkeit zugeordnet.","Jedem Ereignis wird ein Ergebnis zugeordnet.","Jeder Wahrscheinlichkeit wird ein Gewinn zugeordnet."],a:0,
+ e:"<b>Merksatz:</b> Eine Zufallsgröße <i>X</i>: Ω → ℝ ordnet jedem <b>Ergebnis</b> eine <b>Zahl</b> zu (z. B. den Gewinn). Die zweite Antwort beschreibt die <b>Wahrscheinlichkeitsverteilung</b> <i>P</i>. Die kommt in Quiz 8."},
+{ctx:MIA,t:"Wie viele Ergebnisse hat der Ergebnisraum Ω beim dreimaligen Münzwurf?",type:"num",a:8,tol:0.001,
+ e:"<b>Schritt 1:</b> Jeder Wurf hat 2 Möglichkeiten.<br><b>Schritt 2:</b> 2 · 2 · 2 = <b>8</b>. (WWW, WWZ, WZW, WZZ, ZWW, ZWZ, ZZW, ZZZ)"},
+{ctx:MIA,t:"Welchen Wert hat <i>X</i>(W; Z; W)?",type:"mc",o:["−1","4","−2","1"],a:0,
+ e:"<b>Schritt 1:</b> W, Z, W ist weder „dreimal dasselbe“ noch WWZ oder ZZW.<br><b>Schritt 2:</b> Das ist ein „anderer Fall“: Mia zahlt 1 €.<br><b>Ergebnis:</b> <i>X</i>(W; Z; W) = <b>−1</b>."},
+{ctx:MIA,t:"Welche Zufallswerte kann <i>X</i> annehmen? Wie lautet die Wertemenge <i>W</i>_{X}?",type:"mc",
+ o:["{−2; −1; 4}","{1; 2; 4}","{−2; −1; 0; 4}","das ganze Intervall [−2; 4]"],a:0,
+ e:"<b>Schritt 1:</b> Mögliche Gewinne: 4 € (dreimal gleich), −2 € (WWZ, ZZW), −1 € (alle anderen).<br><b>Ergebnis:</b> <i>W</i>_{X} = {−2; −1; 4}. Das sind <b>einzelne</b> Werte, kein Intervall."},
+{ctx:MIA,t:"Wie viele Ergebnisse gehören zum Ereignis „<i>X</i> = −1“?",type:"num",a:4,tol:0.001,
+ e:"<b>Schritt 1:</b> Alle Ergebnisse mit Wert −1 suchen: WZW, WZZ, ZWW, ZWZ.<br><b>Ergebnis:</b> <b>4</b> Ergebnisse. Mehrere Ergebnisse können denselben Zufallswert haben."},
+{ctx:MIA,t:"Wie groß ist die Wahrscheinlichkeit <i>P</i>(<i>X</i> = −2)?",type:"num",a:0.25,tol:0.001,hint:"Als Bruch (1/4) oder Dezimalzahl (0,25).",
+ e:"<b>Schritt 1:</b> „<i>X</i> = −2“ gehört zu WWZ und ZZW: 2 Ergebnisse.<br><b>Schritt 2:</b> Laplace: 2 von 8 gleich wahrscheinlichen Ergebnissen.<br><b>Ergebnis:</b> 2/8 = 1/4 = <b>0,25</b>."},
+{t:"Sie würfeln zweimal. <i>X</i> ist die <b>Summe</b> der beiden Augenzahlen. Welchen Wert hat <i>X</i>(3; 4)?",type:"num",a:7,tol:0.001,
+ e:"<b>Einsetzen:</b> <i>X</i>(3; 4) = 3 + 4 = <b>7</b>. Das Ergebnis (3; 4) wird auf die Zahl 7 abgebildet."},
+{t:"Wie viele <b>verschiedene Zufallswerte</b> kann <i>X</i> (Augensumme bei zwei Würfen) annehmen?",type:"num",a:11,tol:0.001,
+ e:"<b>Schritt 1:</b> Kleinste Summe: 1 + 1 = 2. Größte Summe: 6 + 6 = 12.<br><b>Schritt 2:</b> Die Werte 2, 3, …, 12 sind alle möglich.<br><b>Ergebnis:</b> <b>11</b> Werte, obwohl es 36 Ergebnisse gibt."},
+{t:"Eine Urne enthält 2 schwarze und 3 weiße Kugeln. Sie ziehen zwei Kugeln nacheinander ohne Zurücklegen. <i>X</i> ist die <b>Anzahl der schwarzen Kugeln</b>. Wie lautet <i>W</i>_{X}?",type:"mc",
+ o:["{0; 1; 2}","{1; 2}","{0; 1; 2; 3; 4; 5}","{2; 3}"],a:0,
+ e:"<b>Schritt 1:</b> Sie können keine, eine oder zwei schwarze Kugeln ziehen.<br><b>Ergebnis:</b> <i>W</i>_{X} = {0; 1; 2}. Mehr als zwei Kugeln werden nicht gezogen."},
+{t:"Bei Chuck-a-luck erhält man für „genau zwei Treffer“ 3 € Auszahlung. Der Einsatz von 1 € ist weg, der Gewinn ist also 2 €. Wie heißt die Zuordnung „Ergebnis → Gewinn“?",type:"mc",
+ o:["Zufallsgröße","Wahrscheinlichkeitsverteilung","Ergebnisraum","Baumdiagramm"],a:0,
+ e:"Die Zuordnung <b>Ergebnis → Zahl</b> heißt <b>Zufallsgröße</b>. Die Zuordnung <b>Zahl → Wahrscheinlichkeit</b> heißt Wahrscheinlichkeitsverteilung."}
+];
+
+function fmt(s){return String(s).replace(/_\{([^}]*)\}/g,'<sub>$1</sub>').replace(/\^\{([^}]*)\}/g,'<sup>$1</sup>').replace(/\*([^*]+)\*/g,'<i>$1</i>');}
+function mn(v){return String(Math.round(v*10000)/10000).replace('.',',').replace('-','−');}
+
+/* Stab- oder Säulendiagramm: g = {type:'stab'|'saeule', xs:[...], ps:[...], ymax, ystep, show:true|false, cap} */
+function bars(g){
+  const W=560,H=250,m={l:50,r:20,t:22,b:42};
+  const n=g.xs.length,iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const sx=i=>m.l+(i+0.5)/n*iw, sy=p=>H-m.b-p/g.ymax*ih;
+  let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+(g.alt||'Diagramm der Wahrscheinlichkeitsverteilung')+'">';
+  for(let y=0;y<=g.ymax+1e-9;y+=g.ystep){const Y=sy(y);s+='<line x1="'+m.l+'" y1="'+Y+'" x2="'+(W-m.r)+'" y2="'+Y+'" stroke="#DADADA" stroke-width="1"/><text x="'+(m.l-6)+'" y="'+(Y+4)+'" text-anchor="end" font-size="11" font-weight="700" fill="#595959">'+mn(y)+'</text>';}
+  s+='<line x1="'+m.l+'" y1="'+(H-m.b)+'" x2="'+(W-m.r)+'" y2="'+(H-m.b)+'" stroke="#141413" stroke-width="1.8"/><line x1="'+m.l+'" y1="'+m.t+'" x2="'+m.l+'" y2="'+(H-m.b)+'" stroke="#141413" stroke-width="1.8"/>';
+  s+='<text x="'+(m.l+6)+'" y="'+(m.t-6)+'" font-size="13" font-weight="800">P(<tspan font-style="italic">X</tspan> = <tspan font-style="italic">x</tspan>)</text>';
+  s+='<text x="'+(W-m.r)+'" y="'+(H-6)+'" text-anchor="end" font-size="13" font-weight="800" font-style="italic">x'+(g.unit?' in '+g.unit:'')+'</text>';
+  g.xs.forEach((x,i)=>{
+    const X=sx(i),Y=sy(g.ps[i]);
+    if(g.type==='saeule'){const w=iw/n;s+='<rect x="'+(X-w/2)+'" y="'+Y+'" width="'+w+'" height="'+(H-m.b-Y)+'" fill="#FFF1C7" stroke="#141413" stroke-width="2"/>';}
+    else{s+='<line x1="'+X+'" y1="'+(H-m.b)+'" x2="'+X+'" y2="'+Y+'" stroke="#0B5CA0" stroke-width="5" stroke-linecap="round"/><circle cx="'+X+'" cy="'+Y+'" r="5" fill="#FFC42B" stroke="#141413" stroke-width="2"/>';}
+    s+='<text x="'+X+'" y="'+(H-m.b+18)+'" text-anchor="middle" font-size="13" font-weight="800">'+mn(x)+'</text>';
+    if(g.show)s+='<text x="'+X+'" y="'+(Y-9)+'" text-anchor="middle" font-size="12" font-weight="800" fill="#141413" stroke="#fff" stroke-width="3" paint-order="stroke">'+mn(g.ps[i])+'</text>';
+  });
+  s+='</svg>';
+  return '<div class="gr">'+s+(g.cap?'<div class="cap">'+fmt(g.cap)+'</div>':'')+'</div>';
+}
+
+const $=id=>document.getElementById(id);
+let order=[],idx=0,cur=null,results=[],checked=false,sel=null;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function show(id,on){$(id).classList.toggle('hide',!on);}
+function begin(list){order=list;idx=0;results=[];show('intro',false);show('res',false);show('quiz',true);render();}
+function render(){
+  const q=order[idx];checked=false;sel=null;
+  $('qn').textContent='Frage '+(idx+1)+' von '+order.length;
+  $('bar').style.width=(idx/order.length*100)+'%';
+  $('ctx').innerHTML=q.ctx?'<div class="ctx">'+fmt(q.ctx)+'</div>':'';
+  $('gr').innerHTML=q.g?bars(q.g):'';
+  $('qt').innerHTML=fmt(q.t);
+  const fb=$('fb');fb.className='fb hide';fb.innerHTML='';
+  $('checkBtn').disabled=true;show('checkBtn',true);show('nextBtn',false);
+  const a=$('ans');a.innerHTML='';a.className='';
+  if(q.type==='num'){
+    a.innerHTML='<div class="numrow"><label for="num" class="qn">Ihre Antwort</label><input id="num" type="text" inputmode="decimal" autocomplete="off">'+(q.unit?'<span style="font-weight:700">'+q.unit+'</span>':'')+'</div>'+(q.hint?'<div class="hint">'+fmt(q.hint)+'</div>':'');
+    const inp=$('num');inp.addEventListener('input',()=>{$('checkBtn').disabled=inp.value.trim()===''});
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('checkBtn').disabled&&!checked)check();});
+    inp.focus();
+  } else {
+    cur=shuffle(q.o.map((t,i)=>({t:t,ok:i===q.a})));
+    a.className='opts';
+    cur.forEach((o,i)=>{
+      const b=document.createElement('button');b.type='button';b.className='opt';
+      b.innerHTML='<span class="k">'+'ABCDEF'[i]+'</span><span>'+fmt(o.t)+'</span>';
+      b.addEventListener('click',()=>{if(checked)return;sel=i;[...a.children].forEach((c,j)=>c.classList.toggle('sel',j===i));$('checkBtn').disabled=false;});
+      a.appendChild(b);
+    });
+  }
+}
+/* Zahleneingabe: 0,25 · 1/4 · 25 % · −0,5 */
+function parse(v){
+  v=v.replace(/\s/g,'').replace('−','-').replace(',','.');
+  if(/%$/.test(v))return parseFloat(v)/100;
+  const m=v.match(/^(-?[\d.]+)\/([\d.]+)$/);
+  if(m)return parseFloat(m[1])/parseFloat(m[2]);
+  return /^-?[\d.]+$/.test(v)?parseFloat(v):NaN;
+}
+function check(){
+  const q=order[idx];let ok=false,given='',right='';
+  if(q.type==='num'){
+    const v=parse($('num').value);given=$('num').value;
+    ok=!isNaN(v)&&Math.abs(v-q.a)<=(q.tol||0.001);
+    $('num').disabled=true;
+    right=(q.ans||mn(q.a))+(q.unit?' '+q.unit:'');
+  } else {
+    given=cur[sel].t;ok=cur[sel].ok;right=q.o[q.a];
+    [...$('ans').children].forEach((c,j)=>{c.classList.remove('sel');if(cur[j].ok)c.classList.add('ok');else if(j===sel)c.classList.add('bad');});
+  }
+  checked=true;
+  results.push({q:q,ok:ok,given:given});
+  const fb=$('fb');fb.className='fb '+(ok?'ok':'bad');
+  fb.innerHTML='<b class="h">'+(ok?'Richtig!':'Nicht ganz.')+'</b> '+(ok?'':'Richtig ist: <b>'+fmt(right)+'</b>.')+'<span class="lw"><b>Lösungsweg:</b> '+fmt(q.e)+'</span>';
+  show('checkBtn',false);
+  $('nextBtn').textContent=idx===order.length-1?'Ergebnis anzeigen':'Weiter';
+  show('nextBtn',true);$('nextBtn').focus();
+}
+function next(){if(idx<order.length-1){idx++;render();}else finish();}
+function finish(){
+  show('quiz',false);show('res',true);
+  const n=results.filter(r=>r.ok).length;
+  $('sc').textContent=n+' von '+results.length;
+  $('scMsg').textContent=n===results.length?'Sehr gut, alles richtig!':(n>=results.length*0.7?'Gut. Schauen Sie sich die Fehler noch einmal an.':'Schauen Sie sich Video und Input-Blatt noch einmal an, dann „Fehler nochmal üben“.');
+  $('tab').innerHTML='<tr><th>Frage</th><th>Ihre Antwort</th><th></th></tr>'+results.map(r=>'<tr><td>'+fmt(r.q.t).replace(/<br>/g,' ')+'</td><td>'+fmt(r.given)+'</td><td>'+(r.ok?'✓':'✗')+'</td></tr>').join('');
+  $('retryBtn').disabled=n===results.length;
+  window.scrollTo(0,0);
+}
+const start=()=>begin(ORDERED?QUESTIONS.slice():shuffle(QUESTIONS));
+$('startBtn').addEventListener('click',start);
+$('checkBtn').addEventListener('click',check);
+$('nextBtn').addEventListener('click',next);
+$('restartBtn').addEventListener('click',start);
+$('retryBtn').addEventListener('click',()=>begin(results.filter(r=>!r.ok).map(r=>r.q)));
+
+</script>
+</body>
+</html>
